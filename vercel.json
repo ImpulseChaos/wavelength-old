@@ -1,8 +1,6 @@
 {
-  "buildCommand": "pnpm --filter @wavelength/api db:generate && pnpm --filter @wavelength/web build",
-  "outputDirectory": "apps/web/dist",
   "rewrites": [
-    { "source": "/api/(.*)", "destination": "/apps/api/api/index.ts" },
+    { "source": "/api/:path*", "destination": "/apps/api/api/index.ts" },
     { "source": "/(.*)", "destination": "/index.html" }
   ],
   "functions": {
