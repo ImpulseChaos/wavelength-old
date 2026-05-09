@@ -1,5 +1,5 @@
 {
-  "buildCommand": "pnpm run vercel-build",
+  "buildCommand": "cd apps/api && npx prisma generate && cd ../.. && pnpm --filter @wavelength/web run build",
   "installCommand": "pnpm install",
   "outputDirectory": "apps/web/dist",
   "rewrites": [
