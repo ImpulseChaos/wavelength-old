@@ -7,3 +7,4 @@ dist
 apps/api/generated
 apps/api/prisma/dev.db
 .turbo
+.claude
