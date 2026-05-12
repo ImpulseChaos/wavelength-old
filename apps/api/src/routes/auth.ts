@@ -21,10 +21,11 @@ const SCOPES = [
 ].join(" ");
 
 function setSessionCookie(res: Response, sessionId: string) {
+  const isProd = process.env["NODE_ENV"] === "production";
   res.cookie(SESSION_COOKIE, sessionId, {
     httpOnly: true,
-    sameSite: "lax",
-    secure: process.env["NODE_ENV"] === "production",
+    sameSite: isProd ? "none" : "lax",
+    secure: isProd,
     maxAge: SESSION_TTL * 1000,
     path: "/",
   });
